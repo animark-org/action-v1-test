@@ -1,0 +1,8 @@
+flowchart
+node a : a
+node b : This is an extremely long label that goes on and on without any real reason to be this long
+node c : c
+node lonely : Lonely node
+
+a -> b
+b -> c
