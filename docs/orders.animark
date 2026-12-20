@@ -2,7 +2,11 @@ flowchart
 title Order flow
 node gateway : API Gateway
 node orders : Order Service { current: true }
+node payment : Payment Service
 node db : Orders DB
 
 gateway -> orders
+orders -> payment
 orders -> db
+
+@link payment "./payments.animark"

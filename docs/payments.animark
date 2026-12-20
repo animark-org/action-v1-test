@@ -1,0 +1,8 @@
+flowchart
+title Payment flow
+node payment : Payment Service { current: true }
+node psp : Payment Provider
+node ledger : Ledger DB
+
+payment -> psp
+payment -> ledger
