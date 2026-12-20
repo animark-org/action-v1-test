@@ -22,10 +22,6 @@ jobs:
         with:
           files: '**/*.animark,**/*.amk'
           fail_on: warning
-          comment_mode: changes_only
-          theme: light
-          style: true
-          api_key: ${{ secrets.ANIMARK_API_KEY }}
 
       - name: Show outputs
         if: always()
