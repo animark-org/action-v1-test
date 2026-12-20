@@ -1,0 +1,8 @@
+flowchart
+title Fork diagram
+node a : Client
+node b : API { current: true }
+node c : Store
+
+a -> b
+b -> c
