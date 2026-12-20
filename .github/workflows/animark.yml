@@ -1,0 +1,35 @@
+name: AniMark
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: animark-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  diagrams:
+    name: Architecture lint gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: animark-org/github-action@v1
+        id: animark
+        with:
+          files: '**/*.animark,**/*.amk'
+          fail_on: warning
+          comment_mode: changes_only
+          theme: light
+          style: true
+          api_key: ${{ secrets.ANIMARK_API_KEY }}
+
+      - name: Show outputs
+        if: always()
+        run: |
+          echo "gate_passed=${{ steps.animark.outputs.gate_passed }}"
+          echo "unchecked_count=${{ steps.animark.outputs.unchecked_count }}"
+          echo "info_count=${{ steps.animark.outputs.info_count }}"

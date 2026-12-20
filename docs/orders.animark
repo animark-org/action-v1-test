@@ -1,0 +1,8 @@
+flowchart
+title Order flow
+node gateway : API Gateway
+node orders : Order Service { current: true }
+node db : Orders DB
+
+gateway -> orders
+orders -> db
