@@ -1,0 +1,6 @@
+flowchart
+title Broken
+node a : A
+node b : B
+a -> 
+b ??? a
